@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Roots | Style guide generator by Nornwood Web Studio</title>
+  <meta name="description" content="Answer questions about your business and get a brand style guide.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar__inner">
+      <a class="brand" href="#" data-go="welcome" aria-label="Brand Roots home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <span class="brand__name">BRAND ROOTS</span>
+        <span class="brand__by">by Nornwood Web Studio</span>
+      </a>
+      <div class="progress" id="progress" hidden>
+        <div class="progress__track"><div class="progress__fill" id="progress-fill"></div></div>
+        <span class="progress__label" id="progress-label"></span>
+      </div>
+      <button type="button" class="btn btn--ghost btn--small" id="btn-download-top" hidden>Download answers</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- SCREEN 1: Welcome -->
+    <section class="screen" id="screen-welcome" data-screen="welcome">
+      <div class="wrap">
+        <p class="eyebrow">Style guide generator</p>
+        <h1 class="display">Find the brand that's already in your business.</h1>
+        <p class="lede">Answer questions about your business, your people and your personality. Colors and fonts come last, on purpose. At the end you get a style guide you can use yourself or hand to any designer.</p>
+
+        <div class="notice">
+          <strong>Preview build.</strong> This version covers the basics and the personality and voice section. The full 8-step questionnaire comes next.
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary" data-go="basics">Start</button>
+          <label class="btn btn--ghost file-btn">
+            Load saved answers
+            <input type="file" id="load-answers" accept="application/json,.json" class="visually-hidden">
+          </label>
+        </div>
+        <p class="hint" id="load-status" role="status"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Basics -->
+    <section class="screen" id="screen-basics" data-screen="basics" hidden>
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">Step 1 of 2 · The basics</p>
+        <h1 class="h1">Let's start with the business.</h1>
+        <p class="lede">Rough answers are fine. You can edit everything later.</p>
+
+        <form class="stack" id="form-basics" novalidate>
+          <div class="field">
+            <label for="f-name">Business name <span class="req">(required)</span></label>
+            <input id="f-name" type="text" data-field="basics.name" autocomplete="organization" required>
+            <p class="error" id="err-name" hidden>Add a business name, or a working name.</p>
+          </div>
+          <div class="field">
+            <label for="f-oneliner">Describe what you do in one sentence.</label>
+            <p class="hint" id="hint-oneliner">Example: We bake slow, hand-shaped bread for our neighborhood every morning.</p>
+            <textarea id="f-oneliner" rows="2" data-field="basics.oneLiner" aria-describedby="hint-oneliner"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-customer">Who is your ideal customer?</label>
+            <p class="hint" id="hint-customer">Describe one real or imagined person.</p>
+            <textarea id="f-customer" rows="3" data-field="basics.customer" aria-describedby="hint-customer"></textarea>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn--link" data-go="welcome">Back</button>
+            <button type="submit" class="btn btn--primary">Next: Personality and voice</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Personality and voice -->
+    <section class="screen" id="screen-personality" data-screen="personality" hidden>
+      <div class="wrap wrap--wide quiz-layout">
+        <form class="quiz-main stack" id="form-personality" novalidate>
+          <div>
+            <p class="eyebrow">Step 2 of 2 · Personality and voice</p>
+            <h1 class="h1">If your brand walked into a room, who would it be?</h1>
+            <p class="lede">These answers decide how your brand sounds and which fonts and colors fit it. Watch the preview change as you go.</p>
+          </div>
+
+          <fieldset class="card">
+            <legend>1. If your brand were a person, how would they talk, dress and act at a party?</legend>
+            <div class="grid-3">
+              <div class="field"><label for="f-talk">How they talk</label><textarea id="f-talk" rows="3" data-field="personality.talk"></textarea></div>
+              <div class="field"><label for="f-dress">How they dress</label><textarea id="f-dress" rows="3" data-field="personality.dress"></textarea></div>
+              <div class="field"><label for="f-party">At a party</label><textarea id="f-party" rows="3" data-field="personality.party"></textarea></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>2. Pick 3 to 5 words your brand is.</legend>
+            <p class="counter" id="count-is" aria-live="polite"></p>
+            <div class="chips" id="chips-is"></div>
+            <p class="error" id="err-is" hidden>Pick at least 3 words.</p>
+
+            <h2 class="h3">Now pick up to 3 it should never be.</h2>
+            <p class="counter" id="count-never" aria-live="polite"></p>
+            <div class="chips" id="chips-never"></div>
+            <p class="error" id="err-never" hidden>Pick at least 1 word.</p>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>3. Where does your brand sit on each scale?</legend>
+            <div class="stack" id="spectra"></div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>4. Is there a celebrity, character or public figure whose energy matches your brand?</legend>
+            <div class="field">
+              <label for="f-energy" class="visually-hidden">Energy match</label>
+              <input id="f-energy" type="text" data-field="personality.energy">
+              <p class="hint">A type of person works too. Skip if nothing comes to mind.</p>
+            </div>
+          </fieldset>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn--link" data-go="basics">Back: The basics</button>
+            <button type="submit" class="btn btn--primary">Generate my style guide</button>
+          </div>
+        </form>
+
+        <aside class="preview" aria-label="Live preview" aria-live="polite">
+          <p class="preview__eyebrow">Your guide is taking shape</p>
+          <div class="preview__block">
+            <span class="preview__label">Voice</span>
+            <p class="preview__voice" id="pv-voice"></p>
+            <p class="preview__small" id="pv-words"></p>
+          </div>
+          <div class="preview__type">
+            <span class="preview__label preview__label--dark" id="pv-font-name"></span>
+            <p class="preview__headline" id="pv-headline"></p>
+            <p class="preview__body" id="pv-body">Body text stays simple and easy to read at every size.</p>
+          </div>
+          <div class="preview__block">
+            <span class="preview__label" id="pv-palette-name"></span>
+            <div class="preview__swatches" id="pv-swatches"></div>
+            <p class="preview__small" id="pv-price"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Generating -->
+    <section class="screen" id="screen-generating" data-screen="generating" hidden>
+      <div class="wrap wrap--narrow center">
+        <div class="loader" aria-hidden="true"></div>
+        <h1 class="h1">Putting your guide together...</h1>
+        <p class="lede" id="gen-status" role="status">Matching your answers to colors and fonts.</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Guide -->
+    <section class="screen" id="screen-guide" data-screen="guide" hidden>
+      <div class="guide-toolbar no-print">
+        <div class="wrap wrap--wide guide-toolbar__inner">
+          <span id="guide-source" class="guide-toolbar__note"></span>
+          <div class="actions">
+            <button type="button" class="btn btn--ghost btn--small" data-go="personality">Edit answers</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-download">Download answers</button>
+            <button type="button" class="btn btn--primary btn--small" id="btn-print">Save as PDF</button>
+          </div>
+        </div>
+      </div>
+      <article id="guide" class="guide"></article>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
